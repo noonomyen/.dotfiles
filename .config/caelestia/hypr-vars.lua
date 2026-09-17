@@ -13,5 +13,5 @@ return {
     touchpadDisableTyping = false,
 
     terminal   = "kitty",
-    kbTerminal = { "SUPER + T", "CTRL + T" },
+    kbTerminal = "SUPER + T",
 }
