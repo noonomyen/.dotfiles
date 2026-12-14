@@ -1,0 +1,10 @@
+--- viewers.py
++++ viewers.py
+@@ -542,6 +542,7 @@
+         SpiceClientGLib.set_session_option(self._spice_session)
+         gtk_session = SpiceClientGtk.GtkSession.get(self._spice_session)
+         gtk_session.set_property("auto-clipboard", True)
++        gtk_session.set_property("sync-modifiers", False)
+ 
+         _SIGS.connect(self._spice_session, "channel-new", self._channel_new_cb)
+ 

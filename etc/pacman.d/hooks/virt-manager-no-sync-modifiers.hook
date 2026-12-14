@@ -1,0 +1,10 @@
+[Trigger]
+Operation = Install
+Operation = Upgrade
+Type = Path
+Target = usr/share/virt-manager/virtManager/details/viewers.py
+
+[Action]
+Description = Disable SPICE sync-modifiers in virt-manager...
+When = PostTransaction
+Exec = /bin/sh -c 'f=/usr/share/virt-manager/virtManager/details/viewers.py; grep -qF "sync-modifiers" "$f" || { patch --batch --forward -p0 "$f" /etc/pacman.d/patches/virt-manager-no-sync-modifiers.patch && python3 -m compileall -q -f -o 0 -o 1 "$f"; }'
